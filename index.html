@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerardo Greaves — Creative & Technical Profile for Buoyant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0e14;
+    --paper: #f5f2ec;
+    --accent: #00c27a;
+    --accent2: #ff4757;
+    --muted: #7a7d85;
+    --border: rgba(11,14,20,0.1);
+    --mono: 'DM Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; right: -80px;
+    width: 160px; height: calc(100% + 4px);
+    background: var(--ink);
+    clip-path: polygon(0 0, 40% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .hero-right {
+    background: var(--paper);
+    padding: 80px 64px 80px 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(48px, 5.5vw, 80px);
+    line-height: 1.0;
+    color: var(--paper);
+    margin-bottom: 24px;
+  }
+
+  .hero-name em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-bio {
+    color: rgba(245,242,236,0.65);
+    font-size: 15px;
+    max-width: 400px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-nav {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.3);
+    display: flex;
+    gap: 24px;
+  }
+
+  .hero-nav a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-nav a:hover { color: var(--accent); }
+
+  .hero-right-headline {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .hero-right-headline span {
+    color: var(--accent);
+  }
+
+  .hero-proposition {
+    font-size: 15px;
+    color: #444;
+    max-width: 400px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .pill {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  .pill.green {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 100px 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  /* ── VALUE PROPOSITION ── */
+  .value-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .value-section::before {
+    content: 'GG';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--serif);
+    font-size: 360px;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .value-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 36px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+  }
+
+  .value-card:hover { background: rgba(0,194,122,0.08); }
+
+  .value-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .value-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--paper);
+  }
+
+  .value-card p {
+    font-size: 14px;
+    color: rgba(245,242,236,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── WHAT I BRING ── */
+  .bring-section {
+    background: var(--paper);
+  }
+
+  .bring-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+
+  .bring-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .bring-left p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .skill-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+  }
+
+  .skill-row:first-child { border-top: 1px solid var(--border); }
+
+  .skill-name {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .skill-bar-wrap {
+    width: 180px;
+    height: 3px;
+    background: rgba(11,14,20,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: grow 1.5s ease forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  .skill-tags {
+    display: flex;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: rgba(11,14,20,0.06);
+    border-radius: 3px;
+    color: var(--muted);
+  }
+
+  /* ── BUOYANT FIT ── */
+  .fit-section {
+    background: #f0ede6;
+    padding: 100px 0;
+  }
+
+  .fit-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .fit-card {
+    background: var(--paper);
+    padding: 36px 32px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .fit-card:hover {
+    border-bottom-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .fit-card-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .fit-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .fit-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  /* ── SELECTED WORK ── */
+  .work-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 0;
+  }
+
+  .work-section .section-title { color: var(--paper); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .work-item {
+    background: rgba(255,255,255,0.04);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .work-item:hover { background: rgba(255,255,255,0.07); }
+
+  .work-item::before {
+    content: attr(data-cat);
+    position: absolute;
+    top: 24px; right: 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .work-item h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .work-item .client {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(245,242,236,0.35);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .work-item p {
+    font-size: 14px;
+    color: rgba(245,242,236,0.6);
+    line-height: 1.7;
+  }
+
+  .result-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 5px 12px;
+    background: rgba(0,194,122,0.15);
+    border: 1px solid rgba(0,194,122,0.3);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    border-radius: 3px;
+  }
+
+  /* ── CREATIVE SIDE ── */
+  .creative-section {
+    padding: 100px 0;
+    background: var(--paper);
+  }
+
+  .creative-layout {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: center;
+  }
+
+  .creative-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .creative-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .creative-list li:first-child { border-top: 1px solid var(--border); }
+
+  .creative-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .creative-list strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .creative-list span {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .creative-callout {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 40px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .creative-callout::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 20px;
+    font-family: var(--serif);
+    font-size: 200px;
+    color: rgba(0,194,122,0.1);
+    line-height: 1;
+  }
+
+  .creative-callout blockquote {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--paper);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .creative-callout cite {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--accent);
+    padding: 100px 0;
+    color: var(--ink);
+  }
+
+  .contact-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-inner h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.1;
+    max-width: 500px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .contact-link {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+
+  .contact-link:hover { text-decoration: underline; }
+
+  /* ── FOOTER BAR ── */
+  .footer-bar {
+    background: var(--ink);
+    padding: 24px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bar span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(245,242,236,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── AI BADGE ── */
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,194,122,0.1);
+    border: 1px solid rgba(0,194,122,0.25);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+  }
+
+  .ai-badge::before {
+    content: '●';
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-top: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -37px; top: 7px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .tl-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 60px 40px; }
+    .hero-left { padding: 60px 40px; }
+    .value-grid, .fit-cards, .work-grid { grid-template-columns: 1fr; }
+    .bring-grid, .creative-layout, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .container { padding: 0 32px; }
+    .contact-details { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <nav class="hero-nav">
+      <a href="#value">What I Offer</a>
+      <a href="#work">Work</a>
+      <a href="#creative">Creative</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div>
+      <p class="tag">Candidate Profile · For Buoyant</p>
+      <h1 class="hero-name">Gerardo<br><em>Greaves</em><br>Olachea</h1>
+      <p class="hero-bio">Digital product builder, creative technologist, and AI practitioner. 19+ years shipping products at the intersection of design, engineering, and strategy — across Latin America and beyond.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">19+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1,200+</div>
+          <div class="stat-label">Projects delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">80+</div>
+          <div class="stat-label">Brands served</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:24px; align-items:center;">
+      <span style="font-family:var(--mono);font-size:10px;color:rgba(245,242,236,0.25);letter-spacing:0.1em;">Mexico City, MX</span>
+      <span style="font-family:var(--mono);font-size:10px;color:rgba(245,242,236,0.25);">·</span>
+      <span style="font-family:var(--mono);font-size:10px;color:rgba(245,242,236,0.25);">English B2</span>
+      <span style="font-family:var(--mono);font-size:10px;color:rgba(245,242,236,0.25);">·</span>
+      <span style="font-family:var(--mono);font-size:10px;color:rgba(245,242,236,0.25);">geekvibes.agency</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="ai-badge">Available to join Buoyant</div>
+    <h2 class="hero-right-headline">Where <span>creative vision</span> meets technical execution.</h2>
+    <p class="hero-proposition">Buoyant builds infrastructure that powers the web's most demanding platforms. I build the people-facing side: the interfaces, the narratives, the systems that make complex technology legible, memorable, and trusted.</p>
+    <div class="pill-group">
+      <span class="pill green">Creative Direction</span>
+      <span class="pill">AI Integration</span>
+      <span class="pill">Product Management</span>
+      <span class="pill">UX/UI</span>
+      <span class="pill">Editorial Design</span>
+      <span class="pill">Web Development</span>
+      <span class="pill">Motion & Video</span>
+    </div>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Let's talk</a>
+      <a href="mailto:ggreaves@me.com" class="btn btn-ghost">ggreaves@me.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ VALUE PROPOSITION ═══════════════════════ -->
+<section class="value-section" id="value">
+  <div class="container">
+    <p class="section-label">What I bring</p>
+    <h2 class="section-title" style="color:var(--paper);">A rare combination<br>of skills — <em style="font-style:italic;color:var(--accent);">genuinely.</em></h2>
+    <p style="color:rgba(245,242,236,0.5);max-width:600px;font-size:15px;line-height:1.75;margin-top:16px;">Most professionals live on one side of the bridge. I've spent 19 years building the bridge itself — connecting creative vision with technical infrastructure, and strategy with execution.</p>
+
+    <div class="value-grid reveal">
+      <div class="value-card">
+        <div class="value-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><circle cx="12" cy="12" r="3"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.1 0 2-.9 2-2v-.5c0-.28-.11-.53-.29-.71a.996.996 0 0 1 .71-1.7H16c3.31 0 6-2.69 6-6 0-4.42-4.03-8-9-8z"/><circle cx="6.5" cy="11.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="17.5" cy="11.5" r="1.25" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Creative & Design</h3>
+        <p>Editorial design, web design, brand systems, motion graphics, video editing, and UI/UX — with a trained eye shaped by years of working with enterprise-grade brands who demanded excellence.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h3>Technical Depth</h3>
+        <p>Frontend development, REST APIs, cloud infrastructure, and AI/LLM integration. I write code, architect systems, and understand the stack deeply enough to communicate fluently with engineers.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.14"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.14"/></svg></div>
+        <h3>AI-Native Thinking</h3>
+        <p>Currently building an AI-powered B2B SaaS using the Claude API. Pursuing dual master's in Big Data & Enterprise AI. I don't just use AI tools — I design workflows and products built around them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SKILLS BREAKDOWN ═══════════════════════ -->
+<section class="bring-section" id="skills">
+  <div class="container">
+    <div class="bring-grid">
+      <div class="bring-left reveal">
+        <p class="section-label">Skills breakdown</p>
+        <h2>Built differently<br>from the ground up.</h2>
+        <p>I started as a designer and programmer — then grew into strategy, product, and leadership. That foundation never left. I still think visually, write code when needed, and approach every problem with both hemispheres firing.</p>
+        <p>For Buoyant specifically, I see opportunities to elevate the creative and communication layer: stronger visual storytelling for a highly technical product, AI-assisted content operations, and experience design that makes Linkerd's power feel accessible.</p>
+
+        <div class="timeline" style="margin-top:40px;">
+          <div class="tl-item">
+            <div class="tl-year">2024–Present</div>
+            <div class="tl-title">Dual Master's: Big Data & Enterprise AI</div>
+            <div class="tl-desc">ENEB / Universidad Isabel I de Castilla — 3,000 total hours across both programs. Python, BI, LLMs, AI strategy.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2006–Present</div>
+            <div class="tl-title">Founder & Lead TPM — Geek Vibes Agency</div>
+            <div class="tl-desc">Built from zero to 1,200+ projects, 80+ brands, 18 countries. Every discipline, every budget, every challenge.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2007–2015</div>
+            <div class="tl-title">Digital Consultant — Televisa (Editorial & Fundación)</div>
+            <div class="tl-desc">Long-term engagement on digital transformation, Adobe AEM, audience growth, and donor conversion optimization.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-rows reveal">
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">Creative Direction & Design</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">Editorial</span>
+              <span class="skill-tag">Web</span>
+              <span class="skill-tag">Brand</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%;animation-delay:0.1s;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">Frontend Development</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">HTML/CSS</span>
+              <span class="skill-tag">JS</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;animation-delay:0.2s;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">AI / LLM Integration</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">Claude API</span>
+              <span class="skill-tag">Automation</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%;animation-delay:0.3s;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">Product & Project Management</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">Agile</span>
+              <span class="skill-tag">Scrum</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%;animation-delay:0.4s;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">Motion & Video Editing</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">Motion</span>
+              <span class="skill-tag">Audio</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:72%;animation-delay:0.5s;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">Data & Business Intelligence</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">Analytics</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%;animation-delay:0.6s;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div>
+            <div class="skill-name">Stakeholder & Client Management</div>
+            <div class="skill-tags" style="margin-top:6px;">
+              <span class="skill-tag">C-Level</span>
+              <span class="skill-tag">Enterprise</span>
+            </div>
+          </div>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:97%;animation-delay:0.7s;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ BUOYANT FIT ═══════════════════════ -->
+<section class="fit-section" id="fit">
+  <div class="container">
+    <p class="section-label">Why Buoyant</p>
+    <h2 class="section-title">Six ways I move<br>the needle for you.</h2>
+
+    <div class="fit-cards reveal">
+      <div class="fit-card">
+        <div class="fit-card-num">01</div>
+        <h3>Visual Storytelling for Technical Products</h3>
+        <p>Linkerd is powerful but complex. I've spent my career turning complicated technology into narratives that resonate with both technical and business audiences. Your Academy, blog, and sales materials could land harder.</p>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-num">02</div>
+        <h3>AI-Powered Content Operations</h3>
+        <p>I can design and implement AI workflows to scale Buoyant's content output — from blog posts and case studies to social content and video scripts — without sacrificing quality or voice.</p>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-num">03</div>
+        <h3>Creative Direction with Engineering Context</h3>
+        <p>Unlike most creative directors, I understand the product underneath. I've worked with cloud infrastructure teams and know what service meshes, Kubernetes, and zero trust mean — which makes my creative choices sharper.</p>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-num">04</div>
+        <h3>Motion, Video & Explainer Content</h3>
+        <p>Buoyant's Service Mesh Academy and educational content could benefit from polished motion graphics and explainer videos. I bring production sensibility to bring technical concepts to life visually.</p>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-num">05</div>
+        <h3>UX & Web Experience</h3>
+        <p>From landing pages to documentation UX to campaign microsites, I can elevate the digital touchpoints that enterprise buyers evaluate before they ever talk to sales.</p>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-num">06</div>
+        <h3>LATAM Market Knowledge</h3>
+        <p>Buoyant has clients across industries. My 19 years and 18 countries of experience, including major Mexican enterprise brands, could support regional expansion strategy and localized communication.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SELECTED WORK ═══════════════════════ -->
+<section class="work-section" id="work">
+  <div class="container">
+    <p class="section-label" style="color:var(--accent);">Selected impact</p>
+    <h2 class="section-title">Work that moved<br>the numbers.</h2>
+
+    <div class="work-grid reveal">
+      <div class="work-item" data-cat="Digital Product">
+        <h3>City Express Hotels Platform</h3>
+        <div class="client">City Express · Mexico</div>
+        <p>End-to-end platform evolution and UX optimization for one of Mexico's largest hotel chains. Managed cross-functional teams across design, frontend, and backend through iterative agile sprints.</p>
+        <span class="result-tag">↑ 40% digital bookings</span>
+      </div>
+      <div class="work-item" data-cat="Conversion & Growth">
+        <h3>Fundación Televisa Donor Platform</h3>
+        <div class="client">Fundación Televisa · Mexico</div>
+        <p>Digital product improvements and full conversion funnel redesign for one of Mexico's most prominent foundations. Balanced emotional storytelling with technical performance.</p>
+        <span class="result-tag">↑ 20% donation revenue</span>
+      </div>
+      <div class="work-item" data-cat="AI / SaaS">
+        <h3>AI-Powered B2B Prospecting SaaS</h3>
+        <div class="client">Geek Vibes · In development</div>
+        <p>Designed and launched an MVP integrating the Claude API, LinkedIn automation, CRM workflows, and human-in-the-loop controls. Full product ownership from concept to working prototype.</p>
+        <span class="result-tag">Claude API · MVP live</span>
+      </div>
+      <div class="work-item" data-cat="Enterprise">
+        <h3>Martech & Digital Transformation</h3>
+        <div class="client">Huawei · Samsung · Volkswagen · Grupo Bimbo</div>
+        <p>Led digital transformation initiatives for global enterprise brands across automotive, tech, and consumer goods. Delivered martech ecosystems, campaign platforms, and digital product launches across 18+ countries.</p>
+        <span class="result-tag">18 countries · 80+ brands</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CREATIVE SIDE ═══════════════════════ -->
+<section class="creative-section" id="creative">
+  <div class="container">
+    <div class="creative-layout">
+      <div>
+        <p class="section-label">The creative foundation</p>
+        <h2 class="section-title">Before strategy,<br>there was craft.</h2>
+        <p style="color:#555;font-size:15px;line-height:1.75;margin-bottom:40px;">My career started in design and code — and that instinct never left. The creative disciplines I've built over two decades remain active, not archived.</p>
+
+        <ul class="creative-list reveal">
+          <li>
+            <span class="creative-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+            <div>
+              <strong>Editorial & Print Design</strong>
+              <span>Typography, layout systems, editorial art direction. Trained to design for sustained readability and visual hierarchy — skills that translate directly to documentation and content design.</span>
+            </div>
+          </li>
+          <li>
+            <span class="creative-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <div>
+              <strong>Web Design & Frontend</strong>
+              <span>HTML, CSS, JavaScript — hands-on for 19 years. Not just wireframes; actual production code. I know what's buildable, what performs, and what doesn't.</span>
+            </div>
+          </li>
+          <li>
+            <span class="creative-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m15 10-5-3v6l5-3z"/></svg></span>
+            <div>
+              <strong>Motion Graphics & Video</strong>
+              <span>Proficient in video editing, audio post, and motion graphics. Useful for explainer content, social video, and the kind of technical storytelling Buoyant's Academy could scale.</span>
+            </div>
+          </li>
+          <li>
+            <span class="creative-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+            <div>
+              <strong>Brand & Visual Systems</strong>
+              <span>Created visual identity and brand systems for 80+ companies. I understand how brands communicate consistency — and how to evolve them without losing equity.</span>
+            </div>
+          </li>
+          <li>
+            <span class="creative-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><path d="M8 15h.01M16 15h.01M8 19h8"/></svg></span>
+            <div>
+              <strong>AI-Augmented Creative</strong>
+              <span>I use AI tools (including Claude, Midjourney, and others) as production accelerators while maintaining human creative judgment. Faster output without the homogenization.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="creative-callout reveal">
+        <blockquote>"The rarest asset in tech companies isn't engineering talent or growth strategy — it's someone who can speak both languages and build in both worlds."</blockquote>
+        <cite>— Gerardo Greaves · Geek Vibes Agency</cite>
+
+        <div style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(245,242,236,0.1);">
+          <p style="font-family:var(--mono);font-size:11px;color:rgba(245,242,236,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Currently studying</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;"></span>
+              <span style="font-size:13px;color:rgba(245,242,236,0.7);">MSc Big Data & Business Intelligence — ENEB</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;"></span>
+              <span style="font-size:13px;color:rgba(245,242,236,0.7);">MSc Enterprise AI (IA Empresarial) — ENEB</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;"></span>
+              <span style="font-size:13px;color:rgba(245,242,236,0.7);">BSc Information Technology — UNITEC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <h2>Ready to explore<br>what's possible<br>at Buoyant.</h2>
+      <div class="contact-details">
+        <a href="mailto:ggreaves@me.com" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ggreaves@me.com
+        </a>
+        <a href="https://linkedin.com/in/gerardogreaves" class="contact-link" target="_blank">
+          <span>in</span> linkedin.com/in/gerardogreaves
+        </a>
+        <a href="https://geekvibes.agency" class="contact-link" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> geekvibes.agency
+        </a>
+        <p style="font-family:var(--mono);font-size:11px;margin-top:8px;opacity:0.6;text-align:right;">Mexico City · Open to remote</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-bar">
+  <span>GERARDO GREAVES OLACHEA · CANDIDATE PROFILE FOR BUOYANT · 2026</span>
+  <span>MADE WITH CLAUDE · GEEKVIBES.AGENCY</span>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bars trigger on scroll
+  const skillBars = document.querySelectorAll('.skill-bar');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  });
+  skillBars.forEach(bar => {
+    bar.style.animationPlayState = 'paused';
+    barObserver.observe(bar);
+  });
+</script>
+
+</body>
+</html>
